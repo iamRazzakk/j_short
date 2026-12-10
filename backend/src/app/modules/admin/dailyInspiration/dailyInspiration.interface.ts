@@ -1,0 +1,16 @@
+import mongoose from 'mongoose';
+
+export interface IDailyInspiration {
+     title: string;
+     serial: number;
+     duration: string;
+     equipment: string[];
+     thumbnailUrl: string;
+     libraryId: string;
+     videoId: string;
+     videoUrl: string;
+     description: string;
+     publishAt: Date;
+     status: 'active';
+}
+export type VideoIdInput = string | mongoose.Types.ObjectId | (string | mongoose.Types.ObjectId)[];

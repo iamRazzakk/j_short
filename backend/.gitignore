@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.vercel
+winston
+uploads
+ecosystem.config.js
+temp_uploads
+.env
+.env.test
+.env.development
+.env.production
+.env.live
+docker-compose.yml

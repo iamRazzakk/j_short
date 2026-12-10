@@ -1,0 +1,198 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: "Poppins", sans-serif;
+  padding: 0;
+  margin: 0;
+}
+
+/* Ant Design modal footer top margin remove */
+.ant-modal-footer {
+  margin-top: 0 !important;
+}
+
+/* Ensure selected route icon is white */
+.ant-menu-item-selected .ant-menu-item-icon {
+  color: white !important;
+}
+
+/* Ant Design menu item text color - default */
+.ant-menu-item {
+  color: black !important;
+}
+
+/* Hover effect - change text color to white and background gradient */
+.ant-menu-item:hover {
+  background: linear-gradient(90deg, #ca3939 0%, #de5555 100%) !important;
+  color: white !important; 
+  font-weight: normal !important; 
+}
+
+/* Menu item text color when hovered */
+.ant-menu-item:hover a,
+.ant-menu-item:hover span,
+.ant-menu-item:hover p {
+  color: white !important;
+}
+
+.ant-menu-item-selected {
+  background: #de5555 !important;
+  color: white !important;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+/* Icon color change on hover */
+.ant-menu-item:hover .ant-menu-item-icon {
+  color: white !important;
+}
+
+/* Ant Design Badge */
+.ant-badge .ant-badge-count {
+  background: #0090b9 !important;
+  color: white !important;
+}
+
+/* Jodit Editor Height */
+.jodit-workplace {
+  height: 550px !important;
+}
+
+/* Add this to your CSS */
+.custom-row {
+  margin-bottom: 10px !important;
+}
+
+/* Optional: To add padding to the rows */
+.custom-row .ant-table-cell {
+  padding: 12px 20px;
+}
+
+.custom-table .ant-table-thead > tr > th {
+  background-color: #de5555 !important;
+  color: white !important;
+  border-bottom: 2px solid #ddd;
+}
+
+/* Hide number input arrows in WebKit browsers */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Selected menu item image color change to white */
+.ant-menu-item-selected .icon-image {
+  filter: invert(1) grayscale(0) brightness(100%) !important;
+}
+
+/* Add margin bottom to each row in the table body */
+.ant-table-tbody > tr {
+  margin-bottom: 5px;
+}
+/* Add space between rows */
+.ant-table {
+  border-spacing: 0 5px; /* Adds 5px space between rows */
+}
+
+.custom-tooltip .ant-tooltip-inner {
+  background: linear-gradient(to right, #de5555, #de5555);
+  color: white;
+}
+
+/* Ensure SVG icons in selected menu items are white */
+.ant-menu-item-selected .menu-icon {
+  color: white !important;
+  fill: white !important;
+  stroke-width: 2px; /* Add stroke width to make it bold */
+}
+
+/* Hover effect for SVG icons */
+.ant-menu-item:hover .menu-icon {
+  color: white !important;
+  fill: white !important;
+  stroke-width: 2px; /* Add stroke width to make it bold */
+}
+
+/* Target SVG paths directly if needed */
+.ant-menu-item-selected .menu-icon path,
+.ant-menu-item-selected .menu-icon svg path {
+  fill: white !important;
+  stroke-width: 2px; /* Add stroke width for bold effect */
+}
+
+.ant-menu-item:hover .menu-icon path,
+.ant-menu-item:hover .menu-icon svg path {
+  fill: white !important;
+  stroke-width: 2px; /* Add stroke width for bold effect */
+}
+
+/* Add this class to handle special SVG components */
+.svg-active svg {
+  fill: white !important;
+  stroke-width: 2px; /* Add stroke width for bold effect */
+}
+
+.svg-active svg path {
+  fill: white !important;
+  stroke-width: 2px; /* Add stroke width for bold effect */
+}
+
+.no-hover-bg:hover {
+  background-color: transparent !important; /* Disable hover effect */
+}
+
+/* Filter / dropdown trigger buttons only — global .ant-btn:hover breaks all Ant buttons */
+.ant-dropdown-button.ant-btn:hover,
+.ant-dropdown-button:hover.ant-btn {
+  background-color: #c93d3d !important;
+  color: white !important;
+  border: none !important;
+}
+
+.ant-dropdown-button.ant-btn .ant-space-item {
+  color: white !important;
+}
+
+.ant-dropdown-button.ant-btn .ant-space-item:hover {
+  background-color: #c93d3d !important;
+  color: white !important;
+}
+
+/* Leaderboard Switch Styling */
+.leaderboard-switch-on.ant-switch-checked {
+  background-color: #CA3939 !important;
+}
+
+.leaderboard-switch-off.ant-switch {
+  background-color: #d9d9d9 !important;
+}
+
+/* Enterprise Data Table */
+.enterprise-table .ant-table {
+  border-spacing: 0 !important;
+}
+
+.enterprise-table .ant-table-thead > tr > th {
+  background-color: #f9fafb !important;
+  color: #4b5563 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  padding: 8px 12px !important;
+}
+
+.enterprise-table .ant-table-tbody > tr > td {
+  padding: 8px 12px !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.enterprise-table .ant-table-tbody > tr:hover > td {
+  background-color: #f9fafb !important;
+}

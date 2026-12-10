@@ -1,0 +1,32 @@
+name: Optimize and Convert Images to WebP
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    name: Convert Images to WebP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Install WebP Conversion Tool
+        run: sudo apt-get update && sudo apt-get install -y webp
+
+      - name: Convert Existing Images
+        run: |
+          find assets/img -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" \) | while read img; do
+            filename="${img%.*}"
+            cwebp -q 80 "$img" -o "${filename}.webp"
+            rm "$img"
+          done
+
+      - name: Commit Optimized Images
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: automatically optimize and convert images to webp [skip ci]"

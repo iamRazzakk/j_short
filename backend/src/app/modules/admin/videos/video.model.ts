@@ -1,0 +1,27 @@
+import mongoose, { Schema } from 'mongoose';
+import { IVideos } from './video.interface';
+
+const VideoSchema = new Schema<IVideos>(
+     {
+          title: { type: String, required: true },
+          serial: { type: Number, default: 1 },
+          type: { type: String, enum: ['class', 'course'], required: false },
+          category: { type: String, required: true },
+          subCategory: { type: String, required: false },
+          categoryId: { type: Schema.Types.ObjectId, required: false },
+          subCategoryId: { type: Schema.Types.ObjectId, required: false, default: null },
+          duration: { type: String, required: true },
+          equipment: { type: [String], required: true },
+          thumbnailUrl: { type: String, required: true },
+          downloadUrl: { type: String, required: true },
+          libraryId: { type: String, required: true },
+          videoId: { type: String, required: true },
+          videoUrl: { type: String, required: true },
+          description: { type: String, required: true },
+          status: { type: String, enum: ['active', 'inactive'], default: 'active' },
+          comments: [{ type: Schema.Types.ObjectId, ref: 'Comment' }],
+     },
+     { timestamps: true },
+);
+
+export const Videos = mongoose.model<IVideos>('Videos', VideoSchema);

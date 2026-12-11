@@ -8,7 +8,7 @@ let isRedisConnected = false;
 
 // Redis configuration
 const REDIS_CONFIG: RedisClientOptions = {
-     url: config.redis.url || 'redis://localhost:6379',
+     url: config.redis.url || 'redis://127.0.0.1:6380',
      ...(config.redis.password ? { password: config.redis.password } : {}),
      socket: {
           connectTimeout: 10000,

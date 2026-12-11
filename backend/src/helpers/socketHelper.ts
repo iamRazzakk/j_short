@@ -27,7 +27,7 @@ const extractToken = (socket: Socket): string | null => {
 
 export const initSocketWithRedis = async (io: Server) => {
      const pubClient = createClient({
-          url: config.redis.url || 'redis://localhost:6379',
+          url: config.redis.url || 'redis://127.0.0.1:6380',
           ...(config.redis.password ? { password: config.redis.password } : {}),
      });
      const subClient = pubClient.duplicate();

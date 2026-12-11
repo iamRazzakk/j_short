@@ -4,7 +4,7 @@ import { logger, errorLogger } from '../shared/logger';
 import config from '../config';
 
 // Redis connection for BullMQ
-export const redisConnection = new IORedis(config.redis.url || 'redis://localhost:6379', {
+export const redisConnection = new IORedis(config.redis.url || 'redis://127.0.0.1:6380', {
      ...(config.redis.password ? { password: config.redis.password } : {}),
      maxRetriesPerRequest: null,
      enableReadyCheck: false,

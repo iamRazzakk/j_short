@@ -11,4 +11,3 @@ temp_uploads
 .env.development
 .env.production
 .env.live
-docker-compose.yml

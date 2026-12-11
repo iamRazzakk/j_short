@@ -12,7 +12,7 @@ function question(query: string): Promise<string> {
 }
 
 async function main() {
-     console.log(colors.bgYellow.black('\n🧹 Queue Cleanup Utility\n'));
+     console.log(colors.bgYellow.black('\nQueue Cleanup Utility\n'));
 
      try {
           const answer = await question('Clean completed jobs older than how many hours? (default: 24): ');

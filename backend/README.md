@@ -349,12 +349,3 @@ The repository includes two dedicated, professional handover manuals:
    👉 **[HOW_TO_DEPLOY_VPS.docx](file:///d:/projects/yoga-with-jen-backend/HOW_TO_DEPLOY_VPS.docx)** (also available as [Markdown](file:///d:/projects/yoga-with-jen-backend/HOW_TO_DEPLOY_VPS.md))  
    _Step-by-step Ubuntu Linux VPS setup, Node.js 20, Redis, directory permissions, PM2 cluster mode, Nginx reverse proxy with WebSockets, Certbot SSL, and zero-downtime updates._
 
----
-
-## 👨‍💻 Developer & Maintenance Information
-
-Designed, architected, and maintained with high standards by **Md. Rakibur Rahman**.
-
--    **GitHub:** [rakiburrahman307](https://github.com/iamrakiburrahman)
--    **LinkedIn:** [Md. Rakibur Rahman](https://www.linkedin.com/in/iamrakiburrahman)
--    **Email:** [rakiburrahman307@gmail.com](mailto:rakiburrahman307@gmail.com)

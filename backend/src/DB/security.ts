@@ -18,7 +18,7 @@ let isSecurityInitialized = false;
 // ==========================================
 export function setupSecurity(appInstance?: Application) {
      if (isSecurityInitialized) {
-          logger.info('🔒 Security middleware already initialized');
+          logger.info('Security middleware already initialized');
           return;
      }
 
@@ -28,13 +28,13 @@ export function setupSecurity(appInstance?: Application) {
                // Fallback if called without argument
                targetApp = require('../app').default;
           } catch {
-               logger.warn('⚠️ setupSecurity could not resolve Express app instance');
+               logger.warn('setupSecurity could not resolve Express app instance');
                return;
           }
      }
 
      if (!targetApp) {
-          logger.warn('⚠️ setupSecurity targetApp is undefined');
+          logger.warn('setupSecurity targetApp is undefined');
           return;
      }
 
@@ -129,7 +129,7 @@ export function setupSecurity(appInstance?: Application) {
           ExpressMongoSanitize({
                replaceWith: '_',
                onSanitize: ({ req, key }) => {
-                    logger.warn(`⚠️ Sanitized MongoDB operator injection at key: ${key} from IP: ${req.ip}`);
+                    logger.warn(`Sanitized MongoDB operator injection at key: ${key} from IP: ${req.ip}`);
                },
           }),
      );
@@ -165,7 +165,7 @@ export function setupSecurity(appInstance?: Application) {
 
           const timeoutHandler = () => {
                if (!res.headersSent) {
-                    logger.warn(`⏱️ Request timeout from IP: ${req.ip} - Path: ${req.path}`);
+                    logger.warn(`Request timeout from IP: ${req.ip} - Path: ${req.path}`);
                     res.status(408).json({
                          success: false,
                          message: 'Request timeout - The request took too long to process',
@@ -176,7 +176,7 @@ export function setupSecurity(appInstance?: Application) {
           req.setTimeout(timeout, timeoutHandler);
 
           res.setTimeout(timeout, () => {
-               logger.warn(`⏱️ Response timeout to IP: ${req.ip} - Path: ${req.path}`);
+               logger.warn(`Response timeout to IP: ${req.ip} - Path: ${req.path}`);
           });
 
           next();
@@ -192,7 +192,7 @@ export function setupSecurity(appInstance?: Application) {
           const maxSize = 10 * 1024 * 1024; // 10MB for JSON / URL-encoded
 
           if (contentLength > maxSize) {
-               logger.warn(`⚠️ Payload too large from IP: ${req.ip} - Size: ${contentLength} bytes`);
+               logger.warn(`Payload too large from IP: ${req.ip} - Size: ${contentLength} bytes`);
                res.status(413).json({
                     success: false,
                     message: 'Payload too large',
@@ -223,7 +223,7 @@ export function setupSecurity(appInstance?: Application) {
 
           for (const pattern of suspiciousPatterns) {
                if (pattern.test(queryString) || pattern.test(bodyString)) {
-                    logger.error(`🚨 SECURITY ALERT: Suspicious request from IP: ${req.ip} - Path: ${req.path}`);
+                    logger.error(`SECURITY ALERT: Suspicious request from IP: ${req.ip} - Path: ${req.path}`);
                     res.status(403).json({
                          success: false,
                          message: 'Forbidden - Suspicious request detected',
@@ -254,7 +254,7 @@ export const authLimiter = rateLimit({
      legacyHeaders: false,
      skipSuccessfulRequests: true, // Don't count successful requests
      handler: (req, res) => {
-          logger.warn(`🔒 Auth rate limit exceeded from IP: ${req.ip}`);
+          logger.warn(`Auth rate limit exceeded from IP: ${req.ip}`);
           res.status(429).json({
                success: false,
                message: 'Too many authentication attempts. Please try again later.',
@@ -283,7 +283,7 @@ export const generalLimiter = rateLimit({
           );
      },
      handler: (req, res) => {
-          logger.warn(`⚠️ Rate limit exceeded from IP: ${req.ip} - Path: ${req.path}`);
+          logger.warn(`Rate limit exceeded from IP: ${req.ip} - Path: ${req.path}`);
           res.status(429).json({
                success: false,
                message: 'Too many requests from this IP. Please try again later.',
@@ -301,7 +301,7 @@ export const strictLimiter = rateLimit({
      },
      skipSuccessfulRequests: true,
      handler: (req, res) => {
-          logger.error(`🚨 Strict rate limit exceeded from IP: ${req.ip} - Path: ${req.path}`);
+          logger.error(`Strict rate limit exceeded from IP: ${req.ip} - Path: ${req.path}`);
           res.status(429).json({
                success: false,
                message: 'Too many attempts. Account temporarily locked.',
@@ -331,7 +331,7 @@ export const corsOptions: cors.CorsOptions = {
           if (origins === '*' || (Array.isArray(origins) && origins.includes(origin))) {
                callback(null, true);
           } else {
-               logger.warn(`❌ Blocked CORS request from unauthorized origin: ${origin}`);
+               logger.warn(`Blocked CORS request from unauthorized origin: ${origin}`);
                callback(new Error('Not allowed by CORS'));
           }
      },

@@ -171,7 +171,7 @@ const deleteVideoFromBunnyStream = async (videoId: string): Promise<void> => {
                },
           });
      } catch (error: any) {
-          console.error('❌ Failed to delete video from Bunny Stream:', error.response?.data || error.message);
+          console.error('Failed to delete video from Bunny Stream:', error.response?.data || error.message);
           // Don't throw error, just log it - we still want to delete from database
      }
 };

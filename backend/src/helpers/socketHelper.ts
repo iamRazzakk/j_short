@@ -49,7 +49,7 @@ export const initSocketWithRedis = async (io: Server) => {
                try {
                     verifiedUser = verifyToken(token, config.jwt.jwt_secret as Secret);
                } catch (err: any) {
-                    logger.warn(colors.yellow(`⚠️ Socket ${socket.id} token verification failed: ${err.message}`));
+                    logger.warn(colors.yellow(`Socket ${socket.id} token verification failed: ${err.message}`));
                }
           }
 
@@ -65,7 +65,7 @@ export const initSocketWithRedis = async (io: Server) => {
                if (requestedUserId) {
                     logger.warn(
                          colors.red(
-                              `🚫 Unauthorized room join blocked for userId ${requestedUserId} on socket ${socket.id}: Valid JWT token is required`,
+                              `Unauthorized room join blocked for userId ${requestedUserId} on socket ${socket.id}: Valid JWT token is required`,
                          ),
                     );
                     socket.emit('auth_error', { message: 'Authentication token required to join user room' });
@@ -90,7 +90,7 @@ export const initSocketWithRedis = async (io: Server) => {
                          socket.emit('authenticated', { success: true, userId: user.id });
                     }
                } catch (err: any) {
-                    logger.warn(colors.yellow(`⚠️ Socket ${socket.id} dynamic authentication failed: ${err.message}`));
+                    logger.warn(colors.yellow(`Socket ${socket.id} dynamic authentication failed: ${err.message}`));
                     socket.emit('auth_error', { message: 'Invalid or expired token' });
                }
           });

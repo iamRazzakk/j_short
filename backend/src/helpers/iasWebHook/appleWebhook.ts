@@ -30,7 +30,7 @@ const handleAppleWebhook = async (req: Request, res: Response) => {
           }
 
           const notificationType = decodedPayload.notificationType;
-          logger.info('📱 Apple Webhook:', { type: notificationType });
+          logger.info('Apple Webhook:', { type: notificationType });
           switch (notificationType) {
                case 'DID_RENEW':
                     await handleAppleRenewal(transactionInfo);
@@ -61,7 +61,7 @@ const handleAppleWebhook = async (req: Request, res: Response) => {
                     break;
 
                default:
-                    logger.info('⚠️ Unhandled Apple event:', notificationType);
+                    logger.info('Unhandled Apple event:', notificationType);
           }
 
           res.status(200).send('OK');
@@ -79,9 +79,9 @@ const findSubscription = async (transactionInfo: any) => {
      const originalTransactionId = transactionInfo?.originalTransactionId;
      const transactionId = transactionInfo?.transactionId;
      const ids = [originalTransactionId, transactionId].filter(Boolean);
-     logger.info('🔍 Looking for subscription with ids:', { ids });
+     logger.info('Looking for subscription with ids:', { ids });
      const allAppleSubs = await Subscription.find({ provider: 'apple' }).select('iapReceipt userId status').limit(5);
-     logger.info('🔍 Existing apple subscriptions in DB:', JSON.stringify(allAppleSubs));
+     logger.info('Existing apple subscriptions in DB:', JSON.stringify(allAppleSubs));
 
      if (ids.length === 0) return null;
 
@@ -109,7 +109,7 @@ const handleAppleRenewal = async (transactionInfo: any) => {
           const subscription = await findSubscription(transactionInfo);
 
           if (!subscription) {
-               logger.error('❌ Subscription not found:', { originalTransactionId, transactionId });
+               logger.error('Subscription not found:', { originalTransactionId, transactionId });
                return;
           }
 
@@ -149,7 +149,7 @@ const handleAppleCancel = async (transactionInfo: any, renewalInfo: any) => {
 
           if (!originalTransactionId && !transactionId) return;
 
-          logger.info('❌ Apple Cancel:', {
+          logger.info('Apple Cancel:', {
                originalTransactionId,
                transactionId,
                autoRenew: autoRenewStatus === 1 ? 'ON' : 'OFF',
@@ -158,7 +158,7 @@ const handleAppleCancel = async (transactionInfo: any, renewalInfo: any) => {
           const subscription = await findSubscription(transactionInfo);
 
           if (!subscription) {
-               logger.error('❌ Subscription not found:', { originalTransactionId, transactionId });
+               logger.error('Subscription not found:', { originalTransactionId, transactionId });
                return;
           }
 
@@ -174,7 +174,7 @@ const handleAppleCancel = async (transactionInfo: any, renewalInfo: any) => {
                     'SYSTEM',
                );
 
-               logger.info('❌ Apple auto-renew disabled:', subscription._id);
+               logger.info('Apple auto-renew disabled:', subscription._id);
           } else {
                subscription.cancelAtPeriodEnd = false;
                subscription.status = 'active';
@@ -202,12 +202,12 @@ const handleAppleExpired = async (transactionInfo: any) => {
           const originalTransactionId = transactionInfo.originalTransactionId;
           const transactionId = transactionInfo.transactionId;
 
-          logger.info('⏰ Apple Expired:', { originalTransactionId, transactionId });
+          logger.info('Apple Expired:', { originalTransactionId, transactionId });
 
           const subscription = await findSubscription(transactionInfo);
 
           if (!subscription) {
-               logger.error('❌ Subscription not found:', { originalTransactionId, transactionId });
+               logger.error('Subscription not found:', { originalTransactionId, transactionId });
                return;
           }
 
@@ -233,7 +233,7 @@ const handleAppleExpired = async (transactionInfo: any) => {
                'SYSTEM',
           );
 
-          logger.info('⏰ Apple subscription expired:', subscription._id);
+          logger.info('Apple subscription expired:', subscription._id);
      } catch (error: any) {
           errorLogger.error('Error handling Apple expiration:', error.message);
      }
@@ -247,12 +247,12 @@ const handleAppleRefund = async (transactionInfo: any) => {
           const originalTransactionId = transactionInfo.originalTransactionId;
           const transactionId = transactionInfo.transactionId;
 
-          logger.info('💰 Apple Refund:', { originalTransactionId, transactionId });
+          logger.info('Apple Refund:', { originalTransactionId, transactionId });
 
           const subscription = await findSubscription(transactionInfo);
 
           if (!subscription) {
-               logger.error('❌ Subscription not found:', { originalTransactionId, transactionId });
+               logger.error('Subscription not found:', { originalTransactionId, transactionId });
                return;
           }
 
@@ -278,7 +278,7 @@ const handleAppleRefund = async (transactionInfo: any) => {
                '💰 Subscription Refunded',
           );
 
-          logger.info('💰 Apple refund processed:', subscription._id);
+          logger.info('Apple refund processed:', subscription._id);
      } catch (error: any) {
           errorLogger.error('Error handling Apple refund:', error.message);
      }
@@ -292,12 +292,12 @@ const handleAppleFailedRenewal = async (transactionInfo: any) => {
           const originalTransactionId = transactionInfo.originalTransactionId;
           const transactionId = transactionInfo.transactionId;
 
-          logger.info('🔄 Apple Failed Renewal:', { originalTransactionId, transactionId });
+          logger.info('Apple Failed Renewal:', { originalTransactionId, transactionId });
 
           const subscription = await findSubscription(transactionInfo);
 
           if (!subscription) {
-               logger.error('❌ Subscription not found:', { originalTransactionId, transactionId });
+               logger.error('Subscription not found:', { originalTransactionId, transactionId });
                return;
           }
 
@@ -309,7 +309,7 @@ const handleAppleFailedRenewal = async (transactionInfo: any) => {
                'We could not process your subscription payment. You are in a grace period — please update your payment method to avoid losing access.',
           );
 
-          logger.info('🔄 Apple billing retry started:', subscription._id);
+          logger.info('Apple billing retry started:', subscription._id);
      } catch (error: any) {
           errorLogger.error('Error handling Apple failed renewal:', error.message);
      }
@@ -323,12 +323,12 @@ const handleAppleGracePeriodExpired = async (transactionInfo: any) => {
           const originalTransactionId = transactionInfo.originalTransactionId;
           const transactionId = transactionInfo.transactionId;
 
-          logger.info('⏱️ Apple Grace Period Expired:', { originalTransactionId, transactionId });
+          logger.info('Apple Grace Period Expired:', { originalTransactionId, transactionId });
 
           const subscription = await findSubscription(transactionInfo);
 
           if (!subscription) {
-               logger.error('❌ Subscription not found:', { originalTransactionId, transactionId });
+               logger.error('Subscription not found:', { originalTransactionId, transactionId });
                return;
           }
 
@@ -352,7 +352,7 @@ const handleAppleGracePeriodExpired = async (transactionInfo: any) => {
                'Your grace period has ended and all payment retries have failed. Your subscription access has been removed. Please renew to regain access.',
           );
 
-          logger.info('⏱️ Apple grace period ended, access removed:', subscription._id);
+          logger.info('Apple grace period ended, access removed:', subscription._id);
      } catch (error: any) {
           errorLogger.error('Error handling Apple grace period expiry:', error.message);
      }
@@ -367,7 +367,7 @@ const handleAppleRecovered = async (transactionInfo: any) => {
           const transactionId = transactionInfo.transactionId;
           const expiryDate = new Date(transactionInfo.expiresDate);
 
-          logger.info('🎉 Apple Recovered:', {
+          logger.info('Apple Recovered:', {
                originalTransactionId,
                transactionId,
                newExpiry: expiryDate,
@@ -376,7 +376,7 @@ const handleAppleRecovered = async (transactionInfo: any) => {
           const subscription = await findSubscription(transactionInfo);
 
           if (!subscription) {
-               logger.error('❌ Subscription not found:', { originalTransactionId, transactionId });
+               logger.error('Subscription not found:', { originalTransactionId, transactionId });
                return;
           }
 
@@ -398,7 +398,7 @@ const handleAppleRecovered = async (transactionInfo: any) => {
                '🎉 Subscription Restored',
           );
 
-          logger.info('🎉 Apple subscription recovered:', subscription._id);
+          logger.info('Apple subscription recovered:', subscription._id);
      } catch (error: any) {
           errorLogger.error('Error handling Apple recovery:', error.message);
      }

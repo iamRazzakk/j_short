@@ -1,0 +1,59 @@
+# Redis + MongoDB for j_shorts backend.
+# The Node server itself runs OUTSIDE Docker (pm2 / node dist/server.js) and
+# connects to these containers through the host ports below.
+#
+# Host ports are shifted because the VPS already runs another Redis (6379)
+# and MongoDB (27017):
+#   Redis   -> 127.0.0.1:6380  (container 6379)
+#   MongoDB -> 127.0.0.1:27018 (container 27017)
+#
+# Ports are bound to 127.0.0.1 only, so they are NOT reachable from the internet.
+# REDIS_PASSWORD is read from the .env file next to this compose file.
+
+name: j_shorts
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: j_shorts_redis
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD:?REDIS_PASSWORD must be set in .env}
+      - --appendonly
+      - "yes"
+      # BullMQ requires noeviction, otherwise queued jobs can be silently dropped
+      - --maxmemory-policy
+      - noeviction
+    ports:
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+  mongodb:
+    image: mongo:7
+    container_name: j_shorts_mongodb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo_data:/data/db
+      - mongo_config:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  redis_data:
+  mongo_data:
+  mongo_config:

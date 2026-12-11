@@ -25,7 +25,7 @@ export function setupQueueEvents(): void {
           logger.info(colors.green(`✅ Email job ${jobId} completed`));
      });
      emailQueueEvents.on('failed', ({ jobId, failedReason }) => {
-          errorLogger.error(colors.red(`❌ Email job ${jobId} failed: ${failedReason}`));
+          errorLogger.error(colors.red(`Email job ${jobId} failed: ${failedReason}`));
      });
 
      // Notification Queue Events
@@ -33,7 +33,7 @@ export function setupQueueEvents(): void {
           logger.info(colors.green(`✅ Notification job ${jobId} completed`));
      });
      notificationQueueEvents.on('failed', ({ jobId, failedReason }) => {
-          errorLogger.error(colors.red(`❌ Notification job ${jobId} failed: ${failedReason}`));
+          errorLogger.error(colors.red(`Notification job ${jobId} failed: ${failedReason}`));
      });
 
      // SMS Queue Events
@@ -41,7 +41,7 @@ export function setupQueueEvents(): void {
           logger.info(colors.green(`✅ SMS job ${jobId} completed`));
      });
      smsQueueEvents.on('failed', ({ jobId, failedReason }) => {
-          errorLogger.error(colors.red(`❌ SMS job ${jobId} failed: ${failedReason}`));
+          errorLogger.error(colors.red(`SMS job ${jobId} failed: ${failedReason}`));
      });
 
      // Cleanup Queue Events
@@ -49,7 +49,7 @@ export function setupQueueEvents(): void {
           logger.info(colors.green(`✅ Cleanup job ${jobId} completed`));
      });
      cleanupQueueEvents.on('failed', ({ jobId, failedReason }) => {
-          errorLogger.error(colors.red(`❌ Cleanup job ${jobId} failed: ${failedReason}`));
+          errorLogger.error(colors.red(`Cleanup job ${jobId} failed: ${failedReason}`));
      });
 
      // Meta CAPI Queue Events
@@ -57,10 +57,10 @@ export function setupQueueEvents(): void {
           logger.info(colors.green(`✅ Meta CAPI job ${jobId} completed`));
      });
      metaCapiQueueEvents.on('failed', ({ jobId, failedReason }) => {
-          errorLogger.error(colors.red(`❌ Meta CAPI job ${jobId} failed: ${failedReason}`));
+          errorLogger.error(colors.red(`Meta CAPI job ${jobId} failed: ${failedReason}`));
      });
 
-     logger.info(colors.bgBlue.white('📊 BullMQ queue events initialized for all queues'));
+     logger.info(colors.bgBlue.white('BullMQ queue events initialized for all queues'));
 }
 
 // ==========================================
@@ -74,7 +74,7 @@ export function setupWorkerEvents(): void {
      });
 
      emailWorker.on('failed', (job: any, err: any) => {
-          errorLogger.error(colors.red(`❌ Email worker job ${job?.id} failed: ${err.message}`));
+          errorLogger.error(colors.red(`Email worker job ${job?.id} failed: ${err.message}`));
      });
 
      notificationWorker.on('completed', (job: any) => {
@@ -82,7 +82,7 @@ export function setupWorkerEvents(): void {
      });
 
      notificationWorker.on('failed', (job: any, err: any) => {
-          errorLogger.error(colors.red(`❌ Notification worker job ${job?.id} failed: ${err.message}`));
+          errorLogger.error(colors.red(`Notification worker job ${job?.id} failed: ${err.message}`));
      });
 
      smsWorker.on('completed', (job: any) => {
@@ -90,7 +90,7 @@ export function setupWorkerEvents(): void {
      });
 
      smsWorker.on('failed', (job: any, err: any) => {
-          errorLogger.error(colors.red(`❌ SMS worker job ${job?.id} failed: ${err.message}`));
+          errorLogger.error(colors.red(`SMS worker job ${job?.id} failed: ${err.message}`));
      });
 
      cleanupWorker.on('completed', (job: any) => {
@@ -98,7 +98,7 @@ export function setupWorkerEvents(): void {
      });
 
      cleanupWorker.on('failed', (job: any, err: any) => {
-          errorLogger.error(colors.red(`❌ Cleanup worker job ${job?.id} failed: ${err.message}`));
+          errorLogger.error(colors.red(`Cleanup worker job ${job?.id} failed: ${err.message}`));
      });
 
      metaCapiWorker.on('completed', (job: any) => {
@@ -106,10 +106,10 @@ export function setupWorkerEvents(): void {
      });
 
      metaCapiWorker.on('failed', (job: any, err: any) => {
-          errorLogger.error(colors.red(`❌ Meta CAPI worker job ${job?.id} failed: ${err.message}`));
+          errorLogger.error(colors.red(`Meta CAPI worker job ${job?.id} failed: ${err.message}`));
      });
 
-     logger.info(colors.bgMagenta.white('🚀 All BullMQ worker events initialized'));
+     logger.info(colors.bgMagenta.white('All BullMQ worker events initialized'));
 }
 export function getAllQueues() {
      return {
@@ -195,7 +195,7 @@ export async function getAllQueuesStats() {
 // ==========================================
 export async function closeBullMQ(): Promise<void> {
      try {
-          logger.info(colors.yellow('⏳ Closing BullMQ queues...'));
+          logger.info(colors.yellow('Closing BullMQ queues...'));
 
           // Workers dynamically load করো
           const { emailWorker, notificationWorker, smsWorker, cleanupWorker, metaCapiWorker } = require('../helpers/bullMQ/bullWorkers');

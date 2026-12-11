@@ -14,7 +14,7 @@ declare global {
 export async function gracefulShutdown(signal: string): Promise<void> {
      // Prevent duplicate shutdown attempts
      if (global.isShuttingDown) {
-          logger.warn(colors.yellow('⚠️  Shutdown already in progress...'));
+          logger.warn(colors.yellow(' Shutdown already in progress...'));
           return;
      }
 
@@ -26,7 +26,7 @@ export async function gracefulShutdown(signal: string): Promise<void> {
 
      // Set a force shutdown timer (safety net)
      const forceShutdownTimer = setTimeout(() => {
-          errorLogger.error(colors.bgRed.white(`\n⚠️  FORCE SHUTDOWN after ${SHUTDOWN_TIMEOUT_MS}ms\n`));
+          errorLogger.error(colors.bgRed.white(`\n FORCE SHUTDOWN after ${SHUTDOWN_TIMEOUT_MS}ms\n`));
           process.exit(1);
      }, SHUTDOWN_TIMEOUT_MS);
 
@@ -82,11 +82,11 @@ export async function gracefulShutdown(signal: string): Promise<void> {
           // Execute shutdown steps sequentially
           for (const step of shutdownSteps) {
                try {
-                    logger.info(colors.yellow(`⏳ Closing: ${step.name}...`));
+                    logger.info(colors.yellow(`Closing: ${step.name}...`));
                     await step.action();
                     logger.info(colors.green(`✅ ${step.name} closed`));
                } catch (error) {
-                    errorLogger.error(colors.red(`❌ Failed to close ${step.name}:`), error);
+                    errorLogger.error(colors.red(`Failed to close ${step.name}:`), error);
                     // Continue with other steps
                }
           }
@@ -95,13 +95,13 @@ export async function gracefulShutdown(signal: string): Promise<void> {
           clearTimeout(forceShutdownTimer);
 
           logger.info(colors.bgGreen.black(`\n${'='.repeat(60)}`));
-          logger.info(colors.bgGreen.black(`  ✓ WORKER ${process.pid} SHUTDOWN COMPLETE  `));
+          logger.info(colors.bgGreen.black(`  WORKER ${process.pid} SHUTDOWN COMPLETE  `));
           logger.info(colors.bgGreen.black(`${'='.repeat(60)}\n`));
 
           process.exit(0);
      } catch (error) {
           clearTimeout(forceShutdownTimer);
-          errorLogger.error(colors.bgRed.white('\n❌ CRITICAL ERROR DURING SHUTDOWN:\n'), error);
+          errorLogger.error(colors.bgRed.white('\nCRITICAL ERROR DURING SHUTDOWN:\n'), error);
           process.exit(1);
      }
 }

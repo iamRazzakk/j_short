@@ -18,12 +18,12 @@ export let socketServer: SocketServer;
 
 // Global error handlers to prevent crashes
 process.on('unhandledRejection', (reason: any, promise: Promise<any>) => {
-     logger.error(colors.red('🚨 Unhandled Rejection at:'), promise, 'reason:', reason);
+     logger.error(colors.red('Unhandled Rejection at:'), promise, 'reason:', reason);
      // Don't exit - log and continue
 });
 
 process.on('uncaughtException', (error: Error) => {
-     logger.error(colors.red('🚨 Uncaught Exception:'), error);
+     logger.error(colors.red('Uncaught Exception:'), error);
      logger.error(colors.red('Stack:'), error.stack);
      // Exit gracefully on uncaught exceptions
      setTimeout(() => process.exit(1), 1000);
@@ -31,7 +31,7 @@ process.on('uncaughtException', (error: Error) => {
 
 async function startServer(): Promise<void> {
      try {
-          logger.info(colors.cyan('🚀 Starting HTTP server...'));
+          logger.info(colors.cyan('Starting HTTP server...'));
 
           // Validate config first
           validateConfig();
@@ -51,11 +51,11 @@ async function startServer(): Promise<void> {
 
           // Start HTTP server
           httpServer.listen(httpPort, ipAddress, () => {
-               logger.info(colors.bgCyan.bold.white(`♻️  Server (PID: ${process.pid}) listening on http://${ipAddress}:${httpPort}`));
+               logger.info(colors.bgCyan.bold.white(` Server (PID: ${process.pid}) listening on http://${ipAddress}:${httpPort}`));
           });
 
           // Set up Socket.io server
-          logger.info(colors.cyan('🔌 Setting up Socket.IO...'));
+          logger.info(colors.cyan('Setting up Socket.IO...'));
           socketServer = new SocketServer(httpServer, {
                cors: {
                     origin: allowedOrigins || '*',
@@ -67,9 +67,9 @@ async function startServer(): Promise<void> {
           (global as any).io = socketServer;
           await socketHelper.socket(socketServer);
 
-          logger.info(colors.bgYellow(`♻️  Socket.IO ready on PID ${process.pid}`));
+          logger.info(colors.bgYellow(` Socket.IO ready on PID ${process.pid}`));
      } catch (error: any) {
-          logger.error(colors.red(`❌ Server (PID: ${process.pid}) failed to start:`), error?.message || error);
+          logger.error(colors.red(`Server (PID: ${process.pid}) failed to start:`), error?.message || error);
           if (error?.stack) {
                logger.error(colors.red('Stack trace:'), error.stack);
           }
@@ -83,44 +83,44 @@ async function startServer(): Promise<void> {
 async function main() {
      try {
           // Setup security headers
-          logger.info(colors.cyan('🔒 Setting up security...'));
+          logger.info(colors.cyan('Setting up security...'));
           setupSecurity();
           // Setup graceful shutdown handlers
-          logger.info(colors.cyan('🛡️  Setting up process handlers...'));
+          logger.info(colors.cyan(' Setting up process handlers...'));
           setupProcessHandlers();
 
           // Start the server
           await startServer();
 
           // Connect to Redis (with retry logic)
-          logger.info(colors.cyan('🔴 Connecting to Redis...'));
+          logger.info(colors.cyan('Connecting to Redis...'));
           try {
                await connectToRedis();
                logger.info(colors.green('✅ Redis connected'));
           } catch (redisError: any) {
-               logger.error(colors.yellow('⚠️  Redis connection failed (non-fatal):'), redisError?.message);
+               logger.error(colors.yellow(' Redis connection failed (non-fatal):'), redisError?.message);
                logger.warn(colors.yellow('Server will continue without Redis. Some features may be limited.'));
           }
 
           // Setup BullMQ events (only if Redis is available)
           try {
-               logger.info(colors.cyan('📋 Setting up BullMQ events...'));
+               logger.info(colors.cyan('Setting up BullMQ events...'));
                setupQueueEvents();
                setupWorkerEvents();
                logger.info(colors.green('✅ BullMQ events configured'));
           } catch (bullmqError: any) {
-               logger.error(colors.yellow('⚠️  BullMQ setup failed (non-fatal):'), bullmqError?.message);
+               logger.error(colors.yellow(' BullMQ setup failed (non-fatal):'), bullmqError?.message);
                logger.warn(colors.yellow('Background jobs may not work. Check Redis connection.'));
           }
 
           // Start monitoring (only in production)
           if (config.node_env === 'production') {
                try {
-                    logger.info(colors.cyan('📊 Starting realtime monitoring...'));
+                    logger.info(colors.cyan('Starting realtime monitoring...'));
                     startRealtimeMonitoring();
                     logger.info(colors.green('✅ Monitoring started'));
                } catch (monitorError: any) {
-                    logger.error(colors.yellow('⚠️  Monitoring setup failed (non-fatal):'), monitorError?.message);
+                    logger.error(colors.yellow(' Monitoring setup failed (non-fatal):'), monitorError?.message);
                }
           }
           // Notify PM2 that app is ready (if using PM2)

@@ -54,7 +54,7 @@ export async function checkQueueHealth(): Promise<{
           if (healthy) {
                logger.info(colors.green('✅ All queues are healthy'));
           } else {
-               logger.warn(colors.yellow(`⚠️  ${issues.length} queue health issues found`));
+               logger.warn(colors.yellow(` ${issues.length} queue health issues found`));
                issues.forEach((issue) => logger.warn(colors.yellow(`   - ${issue}`)));
           }
 
@@ -134,12 +134,12 @@ export async function generateDailyReport(): Promise<string> {
           report += colors.bgBlue.white(`${'='.repeat(70)}\n\n`);
 
           // Overall Health
-          report += colors.bold('📊 Overall Health:\n');
-          report += `   Status: ${health.healthy ? colors.green('✅ Healthy') : colors.red('❌ Issues Found')}\n`;
+          report += colors.bold('Overall Health:\n');
+          report += `   Status: ${health.healthy ? colors.green('✅ Healthy') : colors.red('Issues Found')}\n`;
           report += `   Total Issues: ${health.issues.length}\n\n`;
 
           if (health.issues.length > 0) {
-               report += colors.bold('⚠️  Issues:\n');
+               report += colors.bold(' Issues:\n');
                health.issues.forEach((issue) => {
                     report += `   - ${colors.yellow(issue)}\n`;
                });
@@ -147,7 +147,7 @@ export async function generateDailyReport(): Promise<string> {
           }
 
           // Queue Statistics
-          report += colors.bold('📈 Queue Statistics:\n\n');
+          report += colors.bold('Queue Statistics:\n\n');
 
           let totalWaiting = 0;
           let totalActive = 0;
@@ -175,7 +175,7 @@ export async function generateDailyReport(): Promise<string> {
           report += ` F:${String(totalFailed).padStart(4)}\n\n`;
 
           // Performance Metrics
-          report += colors.bold('⚡ Performance Metrics:\n\n');
+          report += colors.bold('Performance Metrics:\n\n');
 
           Object.entries(performance).forEach(([name, metrics]: [string, any]) => {
                report += colors.cyan(`   ${name.padEnd(20)}`);
@@ -203,18 +203,18 @@ export async function performAutoMaintenance(): Promise<{
      timestamp: Date;
 }> {
      try {
-          logger.info(colors.bgYellow.black('🔧 Starting Auto Maintenance...'));
+          logger.info(colors.bgYellow.black('Starting Auto Maintenance...'));
 
           // 1. Clean completed jobs older than 24 hours
-          logger.info(colors.cyan('📦 Cleaning completed jobs...'));
+          logger.info(colors.cyan('Cleaning completed jobs...'));
           const cleanedCompleted = await cleanAllCompletedJobs(24);
 
           // 2. Clean failed jobs older than 7 days
-          logger.info(colors.cyan('🗑️  Cleaning old failed jobs...'));
+          logger.info(colors.cyan(' Cleaning old failed jobs...'));
           const cleanedFailed = await cleanAllFailedJobs(7);
 
           // 3. Retry recent failed jobs (less than 1 day old)
-          logger.info(colors.cyan('🔄 Retrying recent failed jobs...'));
+          logger.info(colors.cyan('Retrying recent failed jobs...'));
           const queues = getAllQueues();
           const retriedResults: Record<string, { total: number; retried: number }> = {};
 
@@ -314,7 +314,7 @@ export async function checkAlerts(thresholds: AlertThresholds = DEFAULT_THRESHOL
 
           // Log alerts
           if (alerts.length > 0) {
-               logger.warn(colors.bgYellow.black(`\n⚠️  ${alerts.length} ALERTS DETECTED\n`));
+               logger.warn(colors.bgYellow.black(`\n ${alerts.length} ALERTS DETECTED\n`));
                alerts.forEach((alert) => {
                     const color = alert.level === 'critical' ? colors.red : colors.yellow;
                     logger.warn(color(`   [${alert.level.toUpperCase()}] ${alert.message}`));

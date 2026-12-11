@@ -48,7 +48,7 @@ const startNotificationScheduler = () => {
                const locked = await ScheduledNotification.findOneAndUpdate({ _id: scheduledNotification._id, status: 'PENDING' }, { $set: { status: 'PROCESSING' } }, { new: false });
 
                if (!locked) {
-                    logger.info(`⚠️ Notification ${scheduledNotification._id} already being processed`);
+                    logger.info(`Notification ${scheduledNotification._id} already being processed`);
                     continue;
                }
 
@@ -92,7 +92,7 @@ const scheduleDailyInspiration = () => {
                const locked = await DailyInspiration.findOneAndUpdate({ _id: dailyInspiration._id, status: 'inactive' }, { $set: { status: 'active' } }, { new: false });
 
                if (!locked) {
-                    logger.info(`⚠️ Inspiration ${dailyInspiration._id} already activated`);
+                    logger.info(`Inspiration ${dailyInspiration._id} already activated`);
                     continue;
                }
 
@@ -112,7 +112,7 @@ const scheduleDailyInspiration = () => {
                          );
                     }
 
-                    logger.info(`✨ Daily inspiration activated & notified ${userIds.length} users:`, dailyInspiration._id);
+                    logger.info(`Daily inspiration activated & notified ${userIds.length} users:`, dailyInspiration._id);
                } catch (error) {
                     errorLogger.error('Error sending daily inspiration notification:', error);
                }
@@ -135,7 +135,7 @@ const scheduleDailyPost = () => {
                const locked = await CreatePost.findOneAndUpdate({ _id: createPost._id, status: 'inactive' }, { $set: { status: 'active' } }, { new: false });
 
                if (!locked) {
-                    logger.info(`⚠️ Post ${createPost._id} already activated`);
+                    logger.info(`Post ${createPost._id} already activated`);
                     continue;
                }
 
@@ -154,7 +154,7 @@ const scheduleDailyPost = () => {
                          );
                     }
 
-                    logger.info(`📢 Daily post activated & notified ${userIds.length} users:`, createPost._id);
+                    logger.info(`Daily post activated & notified ${userIds.length} users:`, createPost._id);
                } catch (error) {
                     errorLogger.error('Error sending daily post notification:', error);
                }
@@ -177,18 +177,18 @@ const scheduleDailyChallenge = () => {
                const locked = await ChallengeVideo.findOneAndUpdate({ _id: challenge._id, status: 'inactive' }, { $set: { status: 'active' } }, { new: false });
 
                if (!locked) {
-                    logger.info(`⚠️ Challenge ${challenge._id} already activated`);
+                    logger.info(`Challenge ${challenge._id} already activated`);
                     continue;
                }
 
-               logger.info(`🏆 Daily challenge activated:`, challenge._id);
+               logger.info(`Daily challenge activated:`, challenge._id);
           }
      });
 };
 
 // ====== MAIN SETUP FUNCTION ======
 const setupTrialManagement = () => {
-     logger.info(colors.magenta('🚀 Setting up trial management cron jobs...'));
+     logger.info(colors.magenta('Setting up trial management cron jobs...'));
      startNotificationScheduler();
      scheduleDailyInspiration();
      scheduleDailyPost();
@@ -197,7 +197,7 @@ const setupTrialManagement = () => {
      logger.info(colors.magenta('✅ All trial management jobs scheduled'));
 
      getTrialStatistics().then((stats) => {
-          logger.info(colors.magenta('📊 Initial Trial Statistics:'), stats);
+          logger.info(colors.magenta('Initial Trial Statistics:'), stats);
      });
 };
 

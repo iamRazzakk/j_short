@@ -2,7 +2,7 @@ import colors from 'colors';
 import { getAllQueuesStats } from '../DB/bullMQ';
 
 async function main() {
-     console.log(colors.bgBlue.white('\n📊 Queue Statistics\n'));
+     console.log(colors.bgBlue.white('\nQueue Statistics\n'));
 
      try {
           const stats = await getAllQueuesStats();

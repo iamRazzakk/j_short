@@ -332,7 +332,7 @@ export const handleSubscriptionCreated = async (data: Stripe.Subscription) => {
                },
           ).catch(() => {});
      } catch (error) {
-          errorLogger.error('❌ Error in handleSubscriptionCreated:', error);
+          errorLogger.error('Error in handleSubscriptionCreated:', error);
           throw new AppError(StatusCodes.INTERNAL_SERVER_ERROR, `Error in handleSubscriptionCreated: ${error instanceof Error ? error.message : error}`);
      }
 };

@@ -121,7 +121,7 @@ const flushAllCache = async (): Promise<boolean> => {
      if (!(await isRedisAvailable())) return false;
      try {
           await getRedisClient()!.flushAll();
-          logger.warn(colors.yellow('⚠️  All Redis cache cleared!'));
+          logger.warn(colors.yellow(' All Redis cache cleared!'));
           return true;
      } catch (error) {
           errorLogger.error(colors.red('Redis FLUSHALL error:'), error);

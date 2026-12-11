@@ -50,7 +50,7 @@ export async function pauseQueue(queueName: string) {
           }
 
           await queue.pause();
-          logger.info(colors.yellow(`⏸️  Queue ${queueName} paused`));
+          logger.info(colors.yellow(` Queue ${queueName} paused`));
           return true;
      } catch (error) {
           errorLogger.error(colors.red(`Failed to pause queue ${queueName}:`), error);
@@ -88,7 +88,7 @@ export async function drainQueue(queueName: string) {
           }
 
           await queue.drain();
-          logger.info(colors.yellow(`🗑️  Queue ${queueName} drained`));
+          logger.info(colors.yellow(` Queue ${queueName} drained`));
           return true;
      } catch (error) {
           errorLogger.error(colors.red(`Failed to drain queue ${queueName}:`), error);
@@ -107,7 +107,7 @@ export async function obliterateQueue(queueName: string) {
           }
 
           await queue.obliterate({ force: true });
-          logger.info(colors.red(`💥 Queue ${queueName} obliterated`));
+          logger.info(colors.red(`Queue ${queueName} obliterated`));
           return true;
      } catch (error) {
           errorLogger.error(colors.red(`Failed to obliterate queue ${queueName}:`), error);

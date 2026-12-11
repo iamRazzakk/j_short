@@ -104,15 +104,6 @@ export const welcome = () => {
                     </div>
                 </div>
 
-                <!-- Developer Section -->
-                <div class="developer-section">
-                    <div class="developer-card interactive">
-                        <div class="developer-title">Crafted with ❤️ by</div>
-                        <div class="developer-name">Md. Rakibur Rahman</div>
-                        <div class="developer-badge">✨ Full Stack Developer</div>
-                    </div>
-                </div>
-
                 <!-- Footer -->
                 <div class="footer-section">
                     <div class="footer-message">
@@ -430,81 +421,6 @@ export const welcome = () => {
                 font-size: 1rem;
             }
 
-            /* Developer Section */
-            .developer-section {
-                margin-bottom: 40px;
-                animation: slideUp 1s ease-out 0.9s both;
-            }
-
-            .developer-card {
-                background: rgba(255, 255, 255, 0.15);
-                backdrop-filter: blur(25px);
-                border-radius: 25px;
-                padding: 30px;
-                border: 2px solid rgba(255, 255, 255, 0.3);
-                position: relative;
-                overflow: hidden;
-                transition: all 0.4s ease;
-                max-width: 600px;
-                margin: 0 auto;
-            }
-
-            .developer-card:hover {
-                transform: translateY(-8px) scale(1.02);
-                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-            }
-
-            .developer-card::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: -100%;
-                width: 100%;
-                height: 100%;
-                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-                transition: left 0.5s ease;
-            }
-
-            .developer-card:hover::before {
-                left: 100%;
-            }
-
-            .developer-title {
-                font-size: 1.1rem;
-                font-weight: 500;
-                opacity: 0.9;
-                margin-bottom: 10px;
-                letter-spacing: 1px;
-            }
-
-            .developer-name {
-                font-size: 2.2rem;
-                font-weight: 700;
-                background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
-                background-size: 400% 400%;
-                background-clip: text;
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                animation: gradientShift 4s ease infinite;
-                margin-bottom: 10px;
-                position: relative;
-                z-index: 2;
-            }
-
-            .developer-badge {
-                display: inline-block;
-                background: rgba(0, 255, 136, 0.2);
-                color: #00ff88;
-                padding: 8px 20px;
-                border-radius: 25px;
-                font-size: 0.9rem;
-                font-weight: 600;
-                border: 1px solid rgba(0, 255, 136, 0.3);
-                position: relative;
-                z-index: 2;
-                animation: glow 2s ease-in-out infinite alternate;
-            }
-
             /* Footer */
             .footer-section {
                 animation: slideUp 1s ease-out 1.2s both;
@@ -602,9 +518,6 @@ export const welcome = () => {
                     font-size: 1.4rem;
                 }
 
-                .developer-name {
-                    font-size: 1.8rem;
-                }
             }
 
             @media (max-width: 480px) {
@@ -620,13 +533,6 @@ export const welcome = () => {
                     padding: 20px;
                 }
 
-                .developer-card {
-                    padding: 20px;
-                }
-
-                .developer-name {
-                    font-size: 1.5rem;
-                }
             }
         </style>
     `;

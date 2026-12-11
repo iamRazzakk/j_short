@@ -23,11 +23,11 @@ const saveDeviceToken = async (userId: string | mongoose.Types.ObjectId, payload
      } catch (error: any) {
           // If it's a duplicate key error and we have retries left, try again
           if (error.code === 11000 && retries > 0) {
-               logger.warn(colors.yellow(`⚠️ Duplicate key error, retrying (${retries} attempts left)...`));
+               logger.warn(colors.yellow(`Duplicate key error, retrying (${retries} attempts left)...`));
                return await saveDeviceToken(userId, payload, retries - 1);
           }
 
-          logger.error(colors.red('❌ Error saving device token:'), error);
+          logger.error(colors.red('Error saving device token:'), error);
           throw error;
      }
 };
@@ -41,7 +41,7 @@ const deleteDeviceToken = async (userId: string | mongoose.Types.ObjectId, paylo
           logger.info(colors.green(`✅ Device token deleted. User: ${userId}, Device: ${payload.deviceId}`));
           return result;
      } catch (error: any) {
-          logger.error(colors.red('❌ Error deleting device token:'), error);
+          logger.error(colors.red('Error deleting device token:'), error);
           throw error;
      }
 };

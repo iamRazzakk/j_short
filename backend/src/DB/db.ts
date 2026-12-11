@@ -51,7 +51,7 @@ export async function connectToDatabase(): Promise<void> {
                retryReads: true,
           });
 
-          logger.info(colors.bgCyan('🚀 Database connected successfully'));
+          logger.info(colors.bgCyan('Database connected successfully'));
           // Setup listeners after connection
           setupMongooseListeners();
      } catch (error) {

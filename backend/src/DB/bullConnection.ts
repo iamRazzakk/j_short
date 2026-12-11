@@ -19,9 +19,9 @@ redisConnection.on('connect', () => {
 });
 
 redisConnection.on('error', (err) => {
-     errorLogger.error(colors.red('❌ Redis connection error:'), err);
+     errorLogger.error(colors.red('Redis connection error:'), err);
 });
 
 redisConnection.on('ready', () => {
-     logger.info(colors.bgYellow('🚀 Redis is ready'));
+     logger.info(colors.bgYellow('Redis is ready'));
 });

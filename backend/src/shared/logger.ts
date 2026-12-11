@@ -1,6 +1,13 @@
 import path from 'path';
 import DailyRotateFile from 'winston-daily-rotate-file';
 import { createLogger, format, transports } from 'winston';
+import colors from 'colors';
+
+// Plain logs: no text/background colors anywhere in the app
+colors.disable();
+
+// Strips any ANSI color codes that still slip through (other libraries, etc.)
+const ANSI_REGEX = /\x1b\[[0-9;]*m/g;
 
 const { combine, timestamp, label, printf } = format;
 
@@ -21,12 +28,14 @@ const myFormat = printf((info) => {
      const minutes = date.getMinutes();
      const seconds = date.getSeconds();
 
-     return `${date.toDateString()} ${hour}:${minutes}:${seconds} [${label}] ${level}: ${message}`;
+     const cleanMessage = String(message).replace(ANSI_REGEX, '').trimStart();
+
+     return `${date.toDateString()} ${hour}:${minutes}:${seconds} [${label}] ${level}: ${cleanMessage}`;
 });
 
 const logger = createLogger({
      level: 'info',
-     format: combine(label({ label: 'SERVER-NAME' }), timestamp(), myFormat),
+     format: combine(label({ label: 'J Shorts' }), timestamp(), myFormat),
      transports: [
           new transports.Console(),
           new DailyRotateFile({
@@ -40,7 +49,7 @@ const logger = createLogger({
 
 const errorLogger = createLogger({
      level: 'error',
-     format: combine(label({ label: 'SERVER-NAME' }), timestamp(), myFormat),
+     format: combine(label({ label: 'J Shorts' }), timestamp(), myFormat),
      transports: [
           new transports.Console(),
           new DailyRotateFile({

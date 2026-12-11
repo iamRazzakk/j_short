@@ -3,7 +3,7 @@ import { errorLogger, logger } from '../shared/logger';
 import colors from 'colors';
 
 export function startRealtimeMonitoring(intervalMs: number = 60000) {
-     logger.info(colors.bgCyan.black('🔍 Starting real-time queue monitoring...\n'));
+     logger.info(colors.bgCyan.black('Starting real-time queue monitoring...\n'));
 
      const monitoringInterval = setInterval(async () => {
           try {

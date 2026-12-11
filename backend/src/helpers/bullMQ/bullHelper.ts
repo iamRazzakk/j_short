@@ -26,7 +26,7 @@ export class EmailQueueHelper {
                     JobOptionsPresets.CRITICAL,
                );
 
-               logger.info(colors.green(`✉️ Welcome email queued for ${userEmail} - Job ID: ${job.id}`));
+               logger.info(colors.green(`Welcome email queued for ${userEmail} - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue welcome email:'), error);
@@ -50,7 +50,7 @@ export class EmailQueueHelper {
                     JobOptionsPresets.NORMAL,
                );
 
-               logger.info(colors.green(`✉️ Welcome email queued for ${payload.email} - Job ID: ${job.id}`));
+               logger.info(colors.green(`Welcome email queued for ${payload.email} - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue welcome email:'), error);
@@ -74,7 +74,7 @@ export class EmailQueueHelper {
                     JobOptionsPresets.CRITICAL,
                );
 
-               logger.info(colors.green(`✉️ Welcome email queued for ${payload.email} - Job ID: ${job.id}`));
+               logger.info(colors.green(`Welcome email queued for ${payload.email} - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue welcome email:'), error);
@@ -98,7 +98,7 @@ export class EmailQueueHelper {
                     JobOptionsPresets.NORMAL,
                );
 
-               logger.info(colors.green(`✉️ Block account email queued for ${userEmail} - Job ID: ${job.id}`));
+               logger.info(colors.green(`Block account email queued for ${userEmail} - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue block account email:'), error);
@@ -120,7 +120,7 @@ export class EmailQueueHelper {
                     JobOptionsPresets.CRITICAL,
                );
 
-               logger.info(colors.green(`🔐 Password reset email queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Password reset email queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue password reset email:'), error);
@@ -142,7 +142,7 @@ export class EmailQueueHelper {
                     JobOptionsPresets.CRITICAL,
                );
 
-               logger.info(colors.green(`🔗 Password reset URL email queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Password reset URL email queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue password reset URL email:'), error);
@@ -167,7 +167,7 @@ export class EmailQueueHelper {
                     JobOptionsPresets.NORMAL,
                );
 
-               logger.info(colors.green(`💬 Contact confirmation queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Contact confirmation queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue contact confirmation:'), error);
@@ -193,7 +193,7 @@ export class EmailQueueHelper {
                }));
 
                const addedJobs = await emailQueue.addBulk(jobs);
-               logger.info(colors.green(`📧 ${addedJobs.length} bulk emails queued`));
+               logger.info(colors.green(`${addedJobs.length} bulk emails queued`));
                return addedJobs.map((j) => j.id);
           } catch (error) {
                logger.error(colors.red('Failed to queue bulk emails:'), error);
@@ -216,7 +216,7 @@ export class EmailQueueHelper {
                     ],
                });
 
-               logger.info(colors.green(`📎 Email with attachment queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Email with attachment queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue email with attachment:'), error);
@@ -242,7 +242,7 @@ export class EmailQueueHelper {
                     },
                );
 
-               logger.info(colors.green(`⏰ Email scheduled for ${sendAt} - Job ID: ${job.id}`));
+               logger.info(colors.green(`Email scheduled for ${sendAt} - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to schedule email:'), error);
@@ -267,7 +267,7 @@ export class NotificationQueueHelper {
                     channels: ['in-app', 'socket'],
                });
 
-               logger.info(colors.green(`🔔 Notification queued for ${userId} - Job ID: ${job.id}`));
+               logger.info(colors.green(`Notification queued for ${userId} - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue notification:'), error);
@@ -289,7 +289,7 @@ export class NotificationQueueHelper {
                     channels: ['in-app', 'socket', 'push'],
                });
 
-               logger.info(colors.green(`📦 Order notification queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Order notification queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue order notification:'), error);
@@ -311,7 +311,7 @@ export class NotificationQueueHelper {
                     channels: ['in-app', 'socket'],
                });
 
-               logger.info(colors.green(`💳 Payment notification queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Payment notification queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue payment notification:'), error);
@@ -329,7 +329,7 @@ export class NotificationQueueHelper {
                     channels: ['in-app', 'socket'],
                });
 
-               logger.info(colors.green(`💳 Payment notification queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Payment notification queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue payment notification:'), error);
@@ -348,7 +348,7 @@ export class NotificationQueueHelper {
                     channels: ['in-app', 'socket'],
                });
 
-               logger.info(colors.green(`📢 Broadcast notification queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Broadcast notification queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue broadcast:'), error);
@@ -372,7 +372,7 @@ export class NotificationQueueHelper {
                     JobOptionsPresets.CRITICAL, // High priority
                );
 
-               logger.info(colors.yellow(`⚠️ Alert queued for ${userId} - Job ID: ${job.id}`));
+               logger.info(colors.yellow(`Alert queued for ${userId} - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue alert:'), error);
@@ -395,7 +395,7 @@ export class NotificationQueueHelper {
                }));
 
                const addedJobs = await notificationQueue.addBulk(jobs);
-               logger.info(colors.green(`🔔 ${addedJobs.length} notifications queued`));
+               logger.info(colors.green(`${addedJobs.length} notifications queued`));
                return addedJobs.map((j) => j.id);
           } catch (error) {
                logger.error(colors.red('Failed to queue bulk notifications:'), error);
@@ -423,7 +423,7 @@ export class SMSQueueHelper {
                     JobOptionsPresets.CRITICAL,
                );
 
-               logger.info(colors.green(`📱 OTP SMS queued for ${phone} - Job ID: ${job.id}`));
+               logger.info(colors.green(`OTP SMS queued for ${phone} - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue OTP SMS:'), error);
@@ -439,7 +439,7 @@ export class SMSQueueHelper {
                     message,
                });
 
-               logger.info(colors.green(`📱 SMS queued for ${phone} - Job ID: ${job.id}`));
+               logger.info(colors.green(`SMS queued for ${phone} - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue SMS:'), error);
@@ -457,7 +457,7 @@ export class SMSQueueHelper {
                }));
 
                const addedJobs = await smsQueue.addBulk(jobs);
-               logger.info(colors.green(`📱 ${addedJobs.length} SMS queued`));
+               logger.info(colors.green(`${addedJobs.length} SMS queued`));
                return addedJobs.map((j) => j.id);
           } catch (error) {
                logger.error(colors.red('Failed to queue bulk SMS:'), error);
@@ -482,7 +482,7 @@ export class CleanupQueueHelper {
                     JobOptionsPresets.ONE_TIME,
                );
 
-               logger.info(colors.green(`🧹 Cleanup job queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Cleanup job queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue cleanup:'), error);
@@ -501,7 +501,7 @@ export class CleanupQueueHelper {
                     JobOptionsPresets.ONE_TIME,
                );
 
-               logger.info(colors.green(`🧹 Completed jobs cleanup queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Completed jobs cleanup queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue cleanup:'), error);
@@ -520,7 +520,7 @@ export class CleanupQueueHelper {
                     JobOptionsPresets.ONE_TIME,
                );
 
-               logger.info(colors.green(`🧹 Failed jobs cleanup queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Failed jobs cleanup queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue cleanup:'), error);
@@ -539,7 +539,7 @@ export class CleanupQueueHelper {
                     JobOptionsPresets.ONE_TIME,
                );
 
-               logger.info(colors.green(`🧹 Deep cleanup queued - Job ID: ${job.id}`));
+               logger.info(colors.green(`Deep cleanup queued - Job ID: ${job.id}`));
                return job.id;
           } catch (error) {
                logger.error(colors.red('Failed to queue deep cleanup:'), error);

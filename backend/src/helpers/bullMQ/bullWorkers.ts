@@ -20,7 +20,7 @@ export const emailWorker = new Worker<EmailJobData>(
      async (job) => {
           try {
                const { template, to, data } = job.data;
-               logger.info(colors.blue(`📧 Processing email job ${job.id}`));
+               logger.info(colors.blue(`Processing email job ${job.id}`));
 
                let emailData;
                switch (template) {
@@ -74,7 +74,7 @@ export const emailWorker = new Worker<EmailJobData>(
                logger.info(colors.green(`✅ Email sent to ${emailData.to}`));
                return { success: true, recipient: emailData.to, jobId: job.id };
           } catch (error: any) {
-               errorLogger.error(colors.red(`❌ Email job ${job.id} failed:`), error);
+               errorLogger.error(colors.red(`Email job ${job.id} failed:`), error);
                throw error;
           }
      },
@@ -93,7 +93,7 @@ export const notificationWorker = new Worker<NotificationJobData>(
           try {
                const { userId, title, message, type, channels, data, reference, referenceModel, screen } = job.data;
 
-               logger.info(colors.blue(`🔔 Processing notification job ${job.id}`));
+               logger.info(colors.blue(`Processing notification job ${job.id}`));
 
                // In-app + Push notification via NotificationHelper
                if (channels?.includes('in-app') || channels?.includes('push')) {
@@ -116,7 +116,7 @@ export const notificationWorker = new Worker<NotificationJobData>(
                logger.info(colors.green(`✅ Notification job ${job.id} completed`));
                return { success: true, userId, channels, jobId: job.id };
           } catch (error: any) {
-               errorLogger.error(colors.red(`❌ Notification job ${job.id} failed:`), error);
+               errorLogger.error(colors.red(`Notification job ${job.id} failed:`), error);
                throw error;
           }
      },
@@ -135,7 +135,7 @@ export const smsWorker = new Worker<SMSJobData>(
           try {
                const { phone, message, countryCode } = job.data;
 
-               logger.info(colors.blue(`📱 Processing SMS job ${job.id}`));
+               logger.info(colors.blue(`Processing SMS job ${job.id}`));
 
                // SMS API call (Twilio/Nexmo/BulkSMS)
                // const result = await smsProvider.send({
@@ -146,7 +146,7 @@ export const smsWorker = new Worker<SMSJobData>(
                logger.info(colors.green(`✅ SMS sent to ${phone}`));
                return { success: true, phone, jobId: job.id };
           } catch (error: any) {
-               errorLogger.error(colors.red(`❌ SMS job ${job.id} failed:`), error);
+               errorLogger.error(colors.red(`SMS job ${job.id} failed:`), error);
                throw error;
           }
      },
@@ -161,7 +161,7 @@ export const cleanupWorker = new Worker<CleanupJobData>(
           try {
                const { type, olderThan } = job.data;
 
-               logger.info(colors.blue(`🧹 Processing cleanup job ${job.id} - Type: ${type}`));
+               logger.info(colors.blue(`Processing cleanup job ${job.id} - Type: ${type}`));
 
                let deletedCount = 0;
 
@@ -176,7 +176,7 @@ export const cleanupWorker = new Worker<CleanupJobData>(
                          });
 
                          deletedCount = result.deletedCount || 0;
-                         logger.info(colors.cyan(`🗑️  Deleted ${deletedCount} old notifications`));
+                         logger.info(colors.cyan(` Deleted ${deletedCount} old notifications`));
                          break;
 
                     case 'completed-jobs':
@@ -185,7 +185,7 @@ export const cleanupWorker = new Worker<CleanupJobData>(
                          await notificationQueue.clean(12 * 3600 * 1000, 50, 'completed'); // 12 hours
                          await smsQueue.clean(24 * 3600 * 1000, 100, 'completed');
 
-                         logger.info(colors.cyan(`🗑️  Cleaned old completed jobs from queues`));
+                         logger.info(colors.cyan(` Cleaned old completed jobs from queues`));
                          break;
 
                     case 'failed-jobs':
@@ -194,7 +194,7 @@ export const cleanupWorker = new Worker<CleanupJobData>(
                          await notificationQueue.clean(7 * 24 * 3600 * 1000, 500, 'failed');
                          await smsQueue.clean(7 * 24 * 3600 * 1000, 500, 'failed');
 
-                         logger.info(colors.cyan(`🗑️  Cleaned old failed jobs from queues`));
+                         logger.info(colors.cyan(` Cleaned old failed jobs from queues`));
                          break;
 
                     case 'all-notifications':
@@ -208,7 +208,7 @@ export const cleanupWorker = new Worker<CleanupJobData>(
                          });
 
                          deletedCount = allResult.deletedCount || 0;
-                         logger.info(colors.cyan(`🗑️  Deleted ${deletedCount} very old notifications`));
+                         logger.info(colors.cyan(` Deleted ${deletedCount} very old notifications`));
                          break;
 
                     default:
@@ -218,7 +218,7 @@ export const cleanupWorker = new Worker<CleanupJobData>(
                logger.info(colors.green(`✅ Cleanup job ${job.id} completed`));
                return { success: true, type, deletedCount, jobId: job.id };
           } catch (error: any) {
-               errorLogger.error(colors.red(`❌ Cleanup job ${job.id} failed:`), error);
+               errorLogger.error(colors.red(`Cleanup job ${job.id} failed:`), error);
                throw error;
           }
      },
@@ -235,12 +235,12 @@ export const metaCapiWorker = new Worker<MetaCapiJobData>(
      'meta-capi-queue',
      async (job) => {
           try {
-               logger.info(colors.blue(`📊 Processing Meta CAPI job ${job.id} [${job.data.eventName}]`));
+               logger.info(colors.blue(`Processing Meta CAPI job ${job.id} [${job.data.eventName}]`));
                await executeDirectMetaCapiEvent(job.data as any);
                logger.info(colors.green(`✅ Meta CAPI job ${job.id} [${job.data.eventName}] completed`));
                return { success: true, eventName: job.data.eventName, jobId: job.id };
           } catch (error: any) {
-               errorLogger.error(colors.red(`❌ Meta CAPI job ${job.id} [${job.data.eventName}] failed:`), error?.message || error);
+               errorLogger.error(colors.red(`Meta CAPI job ${job.id} [${job.data.eventName}] failed:`), error?.message || error);
                throw error;
           }
      },
@@ -250,4 +250,4 @@ export const metaCapiWorker = new Worker<MetaCapiJobData>(
      },
 );
 
-logger.info(colors.bgMagenta.white('🚀 All BullMQ workers are running'));
+logger.info(colors.bgMagenta.white('All BullMQ workers are running'));

@@ -18,7 +18,7 @@ const handleGoogleWebhook = async (req: Request, res: Response) => {
 
           // Test notification
           if (data.testNotification) {
-               logger.info('🧪 Google Test Notification');
+               logger.info('Google Test Notification');
                return;
           }
 
@@ -31,7 +31,7 @@ const handleGoogleWebhook = async (req: Request, res: Response) => {
           const { notificationType, purchaseToken, subscriptionId } = subscriptionNotification;
           const packageName = data.packageName;
 
-          logger.info('🤖 Google Webhook:', { type: notificationType });
+          logger.info('Google Webhook:', { type: notificationType });
 
           // Handle different events
           switch (notificationType) {
@@ -72,11 +72,11 @@ const handleGoogleWebhook = async (req: Request, res: Response) => {
                     break;
 
                case 8: // SUBSCRIPTION_PRICE_CHANGE_CONFIRMED
-                    logger.info('💵 Google Price Change Confirmed:', { token: purchaseToken.substring(0, 20) + '...' });
+                    logger.info('Google Price Change Confirmed:', { token: purchaseToken.substring(0, 20) + '...' });
                     break;
 
                default:
-                    logger.info('⚠️ Unhandled Google event:', notificationType);
+                    logger.info('Unhandled Google event:', notificationType);
           }
 
           res.status(200).send('OK');
@@ -123,7 +123,7 @@ const handleGoogleRenewal = async (packageName: string, subscriptionId: string, 
           });
 
           if (!subscription) {
-               logger.error('❌ Subscription not found:', purchaseToken);
+               logger.error('Subscription not found:', purchaseToken);
                return;
           }
 
@@ -158,7 +158,7 @@ const handleGoogleRenewal = async (packageName: string, subscriptionId: string, 
 // ==========================================
 const handleGoogleCancel = async (purchaseToken: string) => {
      try {
-          logger.info('❌ Google Canceled:', { token: purchaseToken.substring(0, 20) + '...' });
+          logger.info('Google Canceled:', { token: purchaseToken.substring(0, 20) + '...' });
 
           const subscription = await Subscription.findOne({
                iapReceipt: purchaseToken,
@@ -179,7 +179,7 @@ const handleGoogleCancel = async (purchaseToken: string) => {
                'SYSTEM',
           );
 
-          logger.info('❌ Google subscription canceled:', subscription._id);
+          logger.info('Google subscription canceled:', subscription._id);
      } catch (error: any) {
           errorLogger.error('Error handling Google cancel:', error.message);
      }
@@ -190,7 +190,7 @@ const handleGoogleCancel = async (purchaseToken: string) => {
 // ==========================================
 const handleGoogleExpired = async (purchaseToken: string) => {
      try {
-          logger.info('⏰ Google Expired:', { token: purchaseToken.substring(0, 20) + '...' });
+          logger.info('Google Expired:', { token: purchaseToken.substring(0, 20) + '...' });
 
           const subscription = await Subscription.findOne({
                iapReceipt: purchaseToken,
@@ -223,7 +223,7 @@ const handleGoogleExpired = async (purchaseToken: string) => {
                'SYSTEM',
           );
 
-          logger.info('⏰ Google subscription expired:', subscription._id);
+          logger.info('Google subscription expired:', subscription._id);
      } catch (error: any) {
           errorLogger.error('Error handling Google expiration:', error.message);
      }
@@ -234,7 +234,7 @@ const handleGoogleExpired = async (purchaseToken: string) => {
 // ==========================================
 const handleGoogleRefund = async (purchaseToken: string) => {
      try {
-          logger.info('💰 Google Refund:', { token: purchaseToken.substring(0, 20) + '...' });
+          logger.info('Google Refund:', { token: purchaseToken.substring(0, 20) + '...' });
 
           const subscription = await Subscription.findOne({
                iapReceipt: purchaseToken,
@@ -307,7 +307,7 @@ const handleGoogleGracePeriod = async (purchaseToken: string) => {
 // ==========================================
 const handleGoogleOnHold = async (purchaseToken: string) => {
      try {
-          logger.info('🔄 Google On Hold:', { token: purchaseToken.substring(0, 20) + '...' });
+          logger.info('Google On Hold:', { token: purchaseToken.substring(0, 20) + '...' });
 
           const subscription = await Subscription.findOne({
                iapReceipt: purchaseToken,

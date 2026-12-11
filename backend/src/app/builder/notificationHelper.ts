@@ -63,7 +63,7 @@ export class NotificationHelper {
                await Promise.allSettled(tasks);
                logger.info(colors.green(`✅ Notification flow completed for ${validUserIds.length} users.`));
           } catch (error) {
-               logger.error(colors.red('❌ NotificationHelper Error:'), error);
+               logger.error(colors.red('NotificationHelper Error:'), error);
           }
      }
 
@@ -95,7 +95,7 @@ export class NotificationHelper {
                     },
                });
           } catch (error) {
-               logger.error(colors.red('❌ Error inside sendChatMessage:'), error);
+               logger.error(colors.red('Error inside sendChatMessage:'), error);
           }
      }
 
@@ -156,11 +156,11 @@ export class NotificationHelper {
                     });
                     if (failedTokens.length > 0) {
                          await DeviceToken.deleteMany({ fcmToken: { $in: failedTokens } });
-                         logger.info(colors.yellow(`🗑️  Removed ${failedTokens.length} invalid FCM tokens`));
+                         logger.info(colors.yellow(` Removed ${failedTokens.length} invalid FCM tokens`));
                     }
                }
 
-               logger.info(colors.green(`📱 FCM sent: ${response.successCount} success, ${response.failureCount} failed out of ${tokens.length} tokens`));
+               logger.info(colors.green(`FCM sent: ${response.successCount} success, ${response.failureCount} failed out of ${tokens.length} tokens`));
           } catch (error) {
                logger.error(colors.red('FCM Send Error:'), error);
           }
@@ -192,9 +192,9 @@ export class NotificationHelper {
 
                await Promise.all(notificationTasks);
 
-               logger.info(colors.cyan(`💾 & 📡 Optimized: Processed ${userIds.length} notifications via sendNotifications.`));
+               logger.info(colors.cyan(`& Optimized: Processed ${userIds.length} notifications via sendNotifications.`));
           } catch (error) {
-               logger.error(colors.red('❌ NotificationHelper Optimization Error:'), error);
+               logger.error(colors.red('NotificationHelper Optimization Error:'), error);
           }
      }
 }

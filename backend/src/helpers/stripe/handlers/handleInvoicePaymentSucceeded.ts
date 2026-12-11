@@ -43,7 +43,7 @@ export const handleInvoicePaymentSucceeded = async (invoice: Stripe.Invoice) => 
                               eventSourceUrl: eventSourceUrl,
                          },
                     ).catch((err) => {
-                         console.error('❌ Failed to queue Meta CAPI Purchase event:', err);
+                         console.error('Failed to queue Meta CAPI Purchase event:', err);
                     });
 
                     // Ensure user's access is active and free trial status is concluded upon successful payment
@@ -58,12 +58,12 @@ export const handleInvoicePaymentSucceeded = async (invoice: Stripe.Invoice) => 
                          colors.green(`✅ Successfully processed paid invoice ${invoice.id} for user ${user.email}. Meta CAPI Purchase event queued with amount $${amountInDollars} ${currency}.`),
                     );
                } else {
-                    logger.warn(colors.yellow(`⚠️ User not found for Stripe customer ID: ${customerId} on invoice: ${invoice.id}`));
+                    logger.warn(colors.yellow(`User not found for Stripe customer ID: ${customerId} on invoice: ${invoice.id}`));
                }
           } else {
                logger.info(colors.cyan(`ℹ️ Skipping Meta CAPI Purchase event: invoice amount_paid is $0 (trial initialization or zero-cost invoice) for invoice: ${invoice.id}`));
           }
      } catch (error: any) {
-          errorLogger.error(colors.red(`❌ Error in handleInvoicePaymentSucceeded:`), error?.message || error);
+          errorLogger.error(colors.red(`Error in handleInvoicePaymentSucceeded:`), error?.message || error);
      }
 };

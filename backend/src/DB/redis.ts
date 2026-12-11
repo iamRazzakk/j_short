@@ -36,11 +36,11 @@ export async function connectToRedis() {
           // Connect
           await redisClient.connect();
           isRedisConnected = true;
-          logger.info(colors.bgBlue.white('🚀 Redis connected successfully'));
+          logger.info(colors.bgBlue.white('Redis connected successfully'));
      } catch (error) {
           errorLogger.error(colors.red('Redis connection error:'), error);
           isRedisConnected = false;
-          logger.warn(colors.yellow('⚠️  Application starting without Redis cache'));
+          logger.warn(colors.yellow(' Application starting without Redis cache'));
      }
 }
 

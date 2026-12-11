@@ -48,7 +48,7 @@ export const executeDirectMetaCapiEvent = async (payload: IMetaEventPayload): Pr
           const testEventCode = config.meta?.meta_test_event_code;
 
           if (!pixelId || !accessToken) {
-               logger.warn(colors.yellow('⚠️ Meta Conversions API (CAPI) credentials not found in environment (META_PIXEL_ID or META_ACCESS_TOKEN). Event skipped.'));
+               logger.warn(colors.yellow('Meta Conversions API (CAPI) credentials not found in environment (META_PIXEL_ID or META_ACCESS_TOKEN). Event skipped.'));
                return false;
           }
 
@@ -141,7 +141,7 @@ export const executeDirectMetaCapiEvent = async (payload: IMetaEventPayload): Pr
           return true;
      } catch (error: any) {
           const errMsg = error?.response?.data?.error?.message || error?.message || 'Unknown Meta CAPI error';
-          errorLogger.error(colors.red(`❌ Meta CAPI event error [${payload.eventName}]:`), errMsg);
+          errorLogger.error(colors.red(`Meta CAPI event error [${payload.eventName}]:`), errMsg);
           throw error; // Let BullMQ retry if managed by worker
      }
 };
@@ -162,10 +162,10 @@ export const sendMetaEvent = async (payload: IMetaEventPayload): Promise<boolean
           });
           return true;
      } catch (queueError: any) {
-          logger.warn(colors.yellow(`⚠️ BullMQ enqueue failed for Meta CAPI (${queueError?.message}), falling back to direct async execution.`));
+          logger.warn(colors.yellow(`BullMQ enqueue failed for Meta CAPI (${queueError?.message}), falling back to direct async execution.`));
           // Fallback to direct async execution so no events are lost even if Redis is down
           executeDirectMetaCapiEvent(payload).catch((err) => {
-               errorLogger.error(colors.red(`❌ Meta CAPI direct fallback failed: ${err.message}`));
+               errorLogger.error(colors.red(`Meta CAPI direct fallback failed: ${err.message}`));
           });
           return true;
      }

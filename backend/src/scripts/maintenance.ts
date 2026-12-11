@@ -2,7 +2,7 @@ import colors from 'colors';
 import { performAutoMaintenance } from '../helpers/bullMQ/queueMonitoring';
 
 async function main() {
-     console.log(colors.bgYellow.black('\n🔧 Running Queue Maintenance...\n'));
+     console.log(colors.bgYellow.black('\nRunning Queue Maintenance...\n'));
 
      try {
           const result = await performAutoMaintenance();

@@ -27,9 +27,11 @@ const createUserToDB = async (payload: IUser) => {
      payload.isSubscribed = false;
      payload.isFreeTrial = false;
      payload.status = 'active';
-     const isHuman = await verifyTurnstile(payload.captchaToken);
-     if (!isHuman) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Captcha verification failed');
+     if (!config.cloudflare.disable_captcha) {
+          const isHuman = await verifyTurnstile(payload.captchaToken);
+          if (!isHuman) {
+               throw new AppError(StatusCodes.BAD_REQUEST, 'Captcha verification failed');
+          }
      }
      const createUser = await User.create(payload);
      if (!createUser) {

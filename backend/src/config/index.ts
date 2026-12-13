@@ -80,6 +80,7 @@ export default {
      },
      cloudflare: {
           turnstile_secret_key: process.env.TURNSTILE_SECRET_KEY || '',
+          disable_captcha: process.env.DISABLE_CAPTCHA === 'true',
      },
      super_admin: {
           email: process.env.SUPER_ADMIN_EMAIL,

@@ -16,3 +16,7 @@ logs/
 vite.config.js.timestamp-*
 .DS_Store
 config.bat
+.env
+.env.*
+!.env.example
+.vscode/

@@ -6,6 +6,7 @@ import config from '../../../config';
 import bcrypt from 'bcrypt';
 import { USER_ROLES } from '../../../enums/user';
 import { AdminPreference } from './adminPreference/adminPreference.model';
+import { errorLogger, logger } from '../../../shared/logger';
 const createAdminToDB = async (payload: IUser): Promise<IUser> => {
      const createAdmin: any = await User.create(payload);
      if (!createAdmin) {
@@ -35,61 +36,96 @@ const getAdminFromDB = async (): Promise<IUser[]> => {
      return admins;
 };
 
-const toggleIsShown = async () => {
-     const isShown = await AdminPreference.findOne({}).select('isShown');
-     if (!isShown) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to toggle isShown');
+const DEFAULT_PREFERENCE = {
+     greeting: 'How are you doing today?',
+     isShown: true,
+     leaderboardIsShown: false,
+};
+
+/**
+ * Logs the real database error (with context) and rethrows a client-safe AppError.
+ * AppErrors raised intentionally are passed through untouched.
+ */
+const handlePreferenceError = (context: string, error: unknown): never => {
+     if (error instanceof AppError) throw error;
+     errorLogger.error(`[AdminPreference] ${context}: ${error instanceof Error ? error.stack || error.message : String(error)}`);
+     throw new AppError(StatusCodes.INTERNAL_SERVER_ERROR, `Failed to ${context}`);
+};
+
+/**
+ * Returns the single AdminPreference document, creating it with defaults if it does not exist yet,
+ * and backfilling any fields missing from documents created before those fields were added.
+ */
+const ensurePreference = async () => {
+     const preference = await AdminPreference.findOneAndUpdate({}, { $setOnInsert: DEFAULT_PREFERENCE }, { new: true, upsert: true, setDefaultsOnInsert: true });
+
+     const backfill: Record<string, unknown> = {};
+     const raw = preference.toObject() as unknown as Record<string, unknown>;
+     for (const [key, value] of Object.entries(DEFAULT_PREFERENCE)) {
+          if (raw[key] === undefined || raw[key] === null) backfill[key] = value;
      }
-     const updateAdmin = await AdminPreference.findOneAndUpdate({ _id: isShown?._id }, { isShown: !isShown?.isShown }, { new: true });
-     return updateAdmin;
+     if (Object.keys(backfill).length) {
+          logger.info(`[AdminPreference] Backfilling missing fields: ${Object.keys(backfill).join(', ')}`);
+          await AdminPreference.updateOne({ _id: preference._id }, { $set: backfill });
+     }
+     return preference;
+};
+
+const toggleIsShown = async () => {
+     try {
+          const preference = await ensurePreference();
+          return await AdminPreference.findOneAndUpdate({ _id: preference._id }, { isShown: !preference.isShown }, { new: true });
+     } catch (error) {
+          return handlePreferenceError('toggle isShown', error);
+     }
 };
 const toggleIsLeaderboardShown = async () => {
-     const leaderboardIsShown = await AdminPreference.findOne({}).select('leaderboardIsShown');
-     if (!leaderboardIsShown) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to toggle leaderboardIsShown');
+     try {
+          const preference = await ensurePreference();
+          return await AdminPreference.findOneAndUpdate({ _id: preference._id }, { leaderboardIsShown: !preference.leaderboardIsShown }, { new: true });
+     } catch (error) {
+          return handlePreferenceError('toggle leaderboardIsShown', error);
      }
-     const updateAdmin = await AdminPreference.findOneAndUpdate({ _id: leaderboardIsShown?._id }, { leaderboardIsShown: !leaderboardIsShown?.leaderboardIsShown }, { new: true });
-     return updateAdmin;
 };
 const updateGreeting = async (payload: { greeting: string }) => {
-     const greeting = await AdminPreference.findOne({}).select('greeting');
-     if (!greeting) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to update greeting');
+     try {
+          const preference = await ensurePreference();
+          return await AdminPreference.findOneAndUpdate({ _id: preference._id }, { greeting: payload.greeting }, { new: true });
+     } catch (error) {
+          return handlePreferenceError('update greeting', error);
      }
-     const updateAdmin = await AdminPreference.findOneAndUpdate({ _id: greeting?._id }, { greeting: payload.greeting }, { new: true });
-     return updateAdmin;
 };
 const getAdminPreference = async () => {
-     const adminPreference = await AdminPreference.findOne({});
-     if (!adminPreference) {
-          const createAdminPreference = await AdminPreference.create({
-               isShown: true,
-               greeting: 'How are you doing today?',
-          });
-          return createAdminPreference;
+     try {
+          const preference = await ensurePreference();
+          return await AdminPreference.findById(preference._id);
+     } catch (error) {
+          return handlePreferenceError('get preference', error);
      }
-     return adminPreference;
 };
 const getGetting = async () => {
-     const adminPreference = await AdminPreference.findOne({}).select('greeting');
-     if (!adminPreference) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to get greeting');
+     try {
+          const preference = await ensurePreference();
+          return await AdminPreference.findById(preference._id).select('greeting');
+     } catch (error) {
+          return handlePreferenceError('get greeting', error);
      }
-     return adminPreference;
 };
 const getIsShown = async () => {
-     const adminPreference = await AdminPreference.findOne({}).select('isShown');
-     if (!adminPreference) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to get isShown');
+     try {
+          const preference = await ensurePreference();
+          return await AdminPreference.findById(preference._id).select('isShown');
+     } catch (error) {
+          return handlePreferenceError('get isShown', error);
      }
-     return adminPreference;
 };
 const getIsLeaderboardShown = async () => {
-     const adminPreference = await AdminPreference.findOne({}).select('leaderboardIsShown');
-     if (!adminPreference) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to get leaderboardIsShown');
+     try {
+          const preference = await ensurePreference();
+          return await AdminPreference.findById(preference._id).select('leaderboardIsShown');
+     } catch (error) {
+          return handlePreferenceError('get leaderboardIsShown', error);
      }
-     return adminPreference;
 };
 export const AdminService = {
      createAdminToDB,

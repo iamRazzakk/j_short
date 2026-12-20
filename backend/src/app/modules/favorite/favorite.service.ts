@@ -1,36 +1,20 @@
 import { StatusCodes } from 'http-status-codes';
 import AppError from '../../../errors/AppError';
-import mongoose from 'mongoose';
 import QueryBuilder from '../../builder/QueryBuilder';
 import { User } from '../user/user.model';
 import { Videos } from '../admin/videos/video.model';
 import { Favorite } from './favorite.model';
 
+// Toggle like/unlike. Each step touches a single document, which MongoDB already
+// writes atomically, so no transaction is needed (transactions fail on a standalone MongoDB).
 const likedVideos = async (userId: string, videoId: string) => {
-     // Start a session for a transaction
-     const session = await mongoose.startSession();
-     session.startTransaction();
-     try {
-          const existingLike = await Favorite.findOne({ userId, videoId }).session(session);
-
-          if (existingLike) {
-               await Favorite.deleteOne({ userId, videoId }).session(session);
-
-               await session.commitTransaction();
-               return { isLiked: false };
-          } else {
-               const newLike = new Favorite({ userId, videoId });
-               await newLike.save({ session });
-
-               await session.commitTransaction();
-               return { isLiked: true };
-          }
-     } catch {
-          await session.abortTransaction();
-          throw new AppError(StatusCodes.INTERNAL_SERVER_ERROR, 'An error occurred while processing your like/unlike action');
-     } finally {
-          session.endSession();
+     const removed = await Favorite.findOneAndDelete({ userId, videoId }).lean();
+     if (removed) {
+          return { isLiked: false };
      }
+
+     await Favorite.create({ userId, videoId });
+     return { isLiked: true };
 };
 
 const deleteFavoriteVideos = async (userId: string, videoId: string) => {

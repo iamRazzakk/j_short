@@ -7,7 +7,6 @@ import { User } from './user.model';
 import AppError from '../../../errors/AppError';
 import stripe from '../../../config/stripe';
 import { Subscription } from '../subscription/subscription.model';
-import mongoose from 'mongoose';
 import { calculateLoginStreak } from '../../../utils/calculateStreak';
 import { verifyTurnstile } from '../../../utils/verifyTurnstile';
 import { jwtHelper } from '../../../helpers/jwtHelper';
@@ -178,46 +177,27 @@ const verifyUserPassword = async (userId: string, password: string) => {
      const isPasswordValid = await User.isMatchPassword(password, user.password);
      return isPasswordValid;
 };
+// No transaction: they fail on a standalone MongoDB. Related data is removed first and
+// the user last, so if a step fails the user still exists and the delete can be retried.
 const deleteUser = async (id: string) => {
-     const session = await mongoose.startSession();
-     session.startTransaction();
-
-     try {
-          // Fix: Get the user first, then check if it exists
-          const isExistUser = await User.findById(id).session(session);
-
-          if (!isExistUser) {
-               throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
-          }
-
-          // Handle image deletion
-          if (isExistUser.image) {
-               await unlinkFile(isExistUser.image);
-          }
-
-          const userDeletionResult = await User.findByIdAndDelete(id).session(session);
-          if (!userDeletionResult) {
-               throw new AppError(StatusCodes.INTERNAL_SERVER_ERROR, 'Failed to delete user');
-          }
-
-          // Fix: Find subscription with session
-          const subscription = await Subscription.findOne({ userId: id }).session(session);
-          if (subscription) {
-               await Subscription.deleteMany({ userId: id }).session(session);
-          }
-          const post = await CreatePost.findOne({ userId: id }).session(session);
-          if (post) {
-               await CreatePost.deleteMany({ userId: id }).session(session);
-          }
-
-          await session.commitTransaction();
-          return true;
-     } catch (error) {
-          await session.abortTransaction();
-          throw error;
-     } finally {
-          session.endSession();
+     const isExistUser = await User.findById(id).select('image').lean();
+     if (!isExistUser) {
+          throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
      }
+
+     await Subscription.deleteMany({ userId: id });
+     await CreatePost.deleteMany({ userId: id });
+
+     const userDeletionResult = await User.findByIdAndDelete(id).lean();
+     if (!userDeletionResult) {
+          throw new AppError(StatusCodes.INTERNAL_SERVER_ERROR, 'Failed to delete user');
+     }
+
+     if (isExistUser.image) {
+          await unlinkFile(isExistUser.image);
+     }
+
+     return true;
 };
 
 /**

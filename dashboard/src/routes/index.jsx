@@ -3,7 +3,7 @@ import Auth from "../Layout/Auth/Auth";
 import Main from "../Layout/Main/Main";
 import Home from "../Pages/Dashboard/Home";
 import AboutUs from "../Pages/Dashboard/AboutUs";
-import PrivacyPolicy from "../Pages/Dashboard/PrivacyPolicy";
+import PrivacyPolicy from "../Pages/Dashboard/Policy";
 import TermsAndConditions from "../Pages/Dashboard/TermsAndCondition";
 import ChangePassword from "../Pages/Auth/ChangePassword";
 import Login from "../Pages/Auth/Login";

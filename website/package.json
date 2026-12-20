@@ -32,7 +32,7 @@
     "date-fns": "^4.1.0",
     "embla-carousel-autoplay": "^8.5.2",
     "embla-carousel-react": "^8.5.2",
-    "firebase": "^11.10.0",
+    "firebase": "^13.5.1",
     "framer-motion": "^12.5.0",
     "jodit-react": "^5.2.19",
     "jwt-decode": "^4.0.0",

@@ -32,7 +32,7 @@
     "aws-sdk": "^2.1692.0",
     "axios": "^1.9.0",
     "bcrypt": "^5.1.1",
-    "bullmq": "^5.67.3",
+    "bullmq": "^6.9.0",
     "bunnycdn-storage": "^1.1.0",
     "busboy": "^1.6.0",
     "colors": "^1.4.0",

@@ -14,7 +14,7 @@
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@reduxjs/toolkit": "^2.2.7",
     "antd": "^5.20.3",
-    "axios": "^1.12.2",
+    "axios": "^1.22.0",
     "chart.js": "^4.4.8",
     "crypto": "^1.0.1",
     "crypto-browserify": "^3.12.1",

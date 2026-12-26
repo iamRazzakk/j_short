@@ -30,7 +30,7 @@
     "@socket.io/redis-adapter": "^8.3.0",
     "@types/bcrypt": "^5.0.2",
     "aws-sdk": "^2.1692.0",
-    "axios": "^1.9.0",
+    "axios": "^1.22.0",
     "bcrypt": "^5.1.1",
     "bullmq": "^5.67.3",
     "bunnycdn-storage": "^1.1.0",
